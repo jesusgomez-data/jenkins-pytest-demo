@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Código descargado por Jenkins.'
+                echo 'Codigo descargado por Jenkins.'
             }
         }
         stage('Instalar dependencias') {
@@ -16,6 +16,19 @@ pipeline {
             steps {
                 sh 'python3 -m pytest'
             }
+        }
+    }
+
+    post {
+        success {
+            mail to: 'jesusgomezgsantiago@gmail.com',
+                 subject: "Build OK: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "El pipeline se ejecuto correctamente.\n\nJob: ${env.JOB_NAME}\nBuild: ${env.BUILD_NUMBER}\nDetalles: ${env.BUILD_URL}"
+        }
+        failure {
+            mail to: 'jesusgomezgsantiago@gmail.com',
+                 subject: "Build FALLIDO: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "El pipeline ha fallado.\n\nJob: ${env.JOB_NAME}\nBuild: ${env.BUILD_NUMBER}\nDetalles: ${env.BUILD_URL}"
         }
     }
 }
